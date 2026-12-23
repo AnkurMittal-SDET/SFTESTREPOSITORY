@@ -23,7 +23,7 @@ await PInfo.Invest();
 await PInfo.Nbutton();
 await PInfo.enterdetails();
 await PInfo.Nbutton();
-await PInfo.EnterParentDetails();c
+await PInfo.EnterParentDetails();
 await PInfo.DetailsConfirm();
 await PInfo.Nbutton();
 await PInfo.BankDetails();
