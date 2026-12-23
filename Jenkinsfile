@@ -1,16 +1,14 @@
 pipeline {
   agent any
 
-  //tools { nodejs 'node20' }
-
   options { timeout(time: 20, unit: 'MINUTES') }
 
-  triggers { pollSCM('H/5 * * * *') }   // checks GitHub every ~5 minutes
+  triggers { pollSCM('H/5 * * * *') }
 
   environment {
-    BASE_URL      = credentials('https://forms.test.sfa.digital/')
-    TEST_USER     = credentials('ankurmittal14dec@gmail.com')
-    TEST_PASSWORD = credentials('Jenkins')
+    BASE_URL      = credentials('base-url')
+    TEST_USER     = credentials('test-user')
+    TEST_PASSWORD = credentials('test-password')
   }
 
   stages {
@@ -27,16 +25,18 @@ pipeline {
 
   post {
     always {
-      junit allowEmptyResults: true, testResults: 'results/junit.xml'
-      publishHTML(target: [
-        reportDir: 'playwright-report',
-        reportFiles: 'index.html',
-        reportName: 'Playwright Report',
-        keepAll: true,
-        allowMissing: true,
-        alwaysLinkToLastBuild: true
-      ])
-      archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+      node('built-in') {
+        junit allowEmptyResults: true, testResults: 'results/junit.xml'
+        publishHTML(target: [
+          reportDir: 'playwright-report',
+          reportFiles: 'index.html',
+          reportName: 'Playwright Report',
+          keepAll: true,
+          allowMissing: true,
+          alwaysLinkToLastBuild: true
+        ])
+        archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+      }
     }
   }
 }
