@@ -6,9 +6,9 @@ pipeline {
   triggers { pollSCM('H/5 * * * *') }
 
   environment {
-    BASE_URL      = credentials('base-url')
-    TEST_USER     = credentials('test-user')
-    TEST_PASSWORD = credentials('test-password')
+    BASE_URL      = credentials('https://forms.test.sfa.digital/')
+    TEST_USER     = credentials('ankurmittal14dec@gmail.com')
+    TEST_PASSWORD = credentials('Jenkins')
   }
 
   stages {
