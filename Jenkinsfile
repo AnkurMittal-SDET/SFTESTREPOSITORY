@@ -1,14 +1,14 @@
 pipeline {
   agent any
 
-  tools { nodejs 'node20' }
+  //tools { nodejs 'node20' }
 
   options { timeout(time: 20, unit: 'MINUTES') }
 
   triggers { pollSCM('H/5 * * * *') }   // checks GitHub every ~5 minutes
 
   environment {
-    BASE_URL      = credentials('base-url')
+    BASE_URL      = credentials('https://forms.test.sfa.digital/')
     TEST_USER     = credentials('ankurmittal14dec@gmail.com')
     TEST_PASSWORD = credentials('Jenkins')
   }
