@@ -35,7 +35,7 @@ pipeline {
       alwaysLinkToLastBuild: true
     ])
 
-    allure includeProperties: false, jdk: '',commandline: 'allure' results: [[path: 'allure-results']]
+    allure includeProperties: false, jdk: '',commandline: 'allure', results: [[path: 'allure-results']]
 
     archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
   }
