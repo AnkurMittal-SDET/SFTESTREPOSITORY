@@ -248,7 +248,6 @@ export class PersonalInfo {
         await this.Declaration1.check();
         await this.Declaration2.click();
         await this.Declaration2.check();
-        await this.page.pause();
         await this.Submit.click();
         //await this.page.goto('https://forms.test.sfa.digital/apply/my-choice-junior-isa/complete');
 

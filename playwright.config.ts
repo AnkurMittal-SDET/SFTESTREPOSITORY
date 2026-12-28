@@ -27,10 +27,12 @@ timeout: 60_000,               // <-- ADD THIS (max 60s per test)
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [
-    ['html', { open: 'never' }],
-    ['junit', { outputFile: 'results/junit.xml' }],
-  ],
+reporter: [
+  ['list'],
+  ['html', { open: 'never' }],
+  ['junit', { outputFile: 'results/junit.xml' }],
+  ['allure-playwright', { resultsDir: 'allure-results' }],
+],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
       
@@ -105,7 +107,5 @@ timeout: 60_000,               // <-- ADD THIS (max 60s per test)
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
-
-
   
 });

@@ -22,18 +22,22 @@ pipeline {
     }
   }
 
-  post {
-    always {
-      junit allowEmptyResults: true, testResults: 'results/junit.xml'
-      publishHTML(target: [
-        reportDir: 'playwright-report',
-        reportFiles: 'index.html',
-        reportName: 'Playwright Report',
-        keepAll: true,
-        allowMissing: true,
-        alwaysLinkToLastBuild: true
-      ])
-      archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
-    }
+ post {
+  always {
+    junit allowEmptyResults: true, testResults: 'results/junit.xml'
+
+    publishHTML(target: [
+      reportDir: 'playwright-report',
+      reportFiles: 'index.html',
+      reportName: 'Playwright Report',
+      keepAll: true,
+      allowMissing: true,
+      alwaysLinkToLastBuild: true
+    ])
+
+    allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
+
+    archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
   }
+}
 }
