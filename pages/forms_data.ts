@@ -248,7 +248,9 @@ export class PersonalInfo {
         await this.Declaration1.check();
         await this.Declaration2.click();
         await this.Declaration2.check();
-        await this.Submit.click();
+        //await this.Submit.click();
+       await this.Submit.click({ noWaitAfter: true });
+        await expect(this.page).toHaveURL(/forms\.test\.sfa\.digital\/apply\/.*\/complete/, { timeout: 60000 });
         //await this.page.goto('https://forms.test.sfa.digital/apply/my-choice-junior-isa/complete');
 
        await expect(this.page).toHaveURL(/https:\/\/forms\.test\.sfa\.digital\/apply\/.*\/complete/);
